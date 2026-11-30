@@ -2,7 +2,7 @@
 
 A responsive admin dashboard for an online store, built with **React 19, TypeScript, Vite and Tailwind CSS**. It shows live business KPIs and charts, and lets an admin search, sort, filter and page through products, orders and customers pulled from a REST API.
 
-**🔗 Live demo:** [shoppulse-admin.netlify.app](https://shoppulse-admin.netlify.app) &nbsp;·&nbsp; **🎥 Video walkthrough:** [Watch (60 sec)](https://your-loom-or-youtube-link)
+**🔗 Live demo:** [shoppulse-admin.netlify.app](https://shoppulse-admin.netlify.app)
 
 > **Demo login** — username: `emilys` · password: `emilyspass`
 

@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { Activity, BarChart3, MoonStar, Sparkles, Zap } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
+import BlurText from '../components/BlurText';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { linkClass } from '../components/ui/styles';
@@ -18,38 +20,72 @@ const features = [
 function BrandPanel() {
   return (
     <aside className="relative hidden flex-1 overflow-hidden bg-gradient-to-br from-brand-600 via-brand-800 to-[#15123f] p-12 text-white lg:flex lg:flex-col lg:justify-between">
-      <div className="absolute -top-24 -right-20 size-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
-      <div className="absolute -bottom-32 -left-20 size-96 rounded-full bg-cyan-400/20 blur-3xl" />
+      <motion.div
+        aria-hidden
+        animate={{ x: [0, 18, -10, 0], y: [0, -14, 12, 0], scale: [1, 1.08, 0.96, 1] }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -top-24 -right-20 size-96 rounded-full bg-fuchsia-500/30 blur-3xl"
+      />
+      <motion.div
+        aria-hidden
+        animate={{ x: [0, -16, 14, 0], y: [0, 16, -10, 0], scale: [1, 0.94, 1.08, 1] }}
+        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -bottom-32 -left-20 size-96 rounded-full bg-cyan-400/20 blur-3xl"
+      />
 
-      <div className="relative flex items-center gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="relative flex items-center gap-3"
+      >
         <div className="grid size-10 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
           <Activity size={22} aria-hidden />
         </div>
         <span className="text-xl font-semibold tracking-tight">ShopPulse</span>
-      </div>
+      </motion.div>
 
       <div className="relative max-w-md">
-        <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/20">
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.05 }}
+          className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/20"
+        >
           <Sparkles size={14} aria-hidden /> E-commerce admin dashboard
-        </p>
-        <p className="mt-5 text-4xl leading-tight font-semibold tracking-tight">
-          Run your store with clarity.
-        </p>
+        </motion.p>
+        <BlurText
+          text="Run your store with clarity."
+          delay={60}
+          animateBy="words"
+          direction="bottom"
+          trigger="load"
+          className="mt-5 text-4xl leading-tight font-semibold tracking-tight"
+        />
         <ul className="mt-8 space-y-4">
-          {features.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-3 text-sm text-white/85">
+          {features.map(({ icon: Icon, text }, idx) => (
+            <motion.li
+              key={text}
+              initial={{ opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.35, delay: 0.25 + idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-3 text-sm text-white/85"
+            >
               <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/10 ring-1 ring-white/20">
                 <Icon size={16} aria-hidden />
               </span>
               {text}
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>
 
       {/* Decorative preview card */}
-      <div
+      <motion.div
         aria-hidden
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-72 rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-md"
       >
         <p className="text-xs text-white/70">Total revenue</p>
@@ -61,18 +97,24 @@ function BrandPanel() {
               <stop offset="100%" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path
+          <motion.path
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.65 }}
             d="M0 52 C20 50 30 38 50 40 S80 54 100 36 S140 12 160 24 S200 10 240 6 V64 H0Z"
             fill="url(#login-spark)"
           />
-          <path
+          <motion.path
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             d="M0 52 C20 50 30 38 50 40 S80 54 100 36 S140 12 160 24 S200 10 240 6"
             stroke="#fff"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
         </svg>
-      </div>
+      </motion.div>
     </aside>
   );
 }

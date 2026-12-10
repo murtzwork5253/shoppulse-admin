@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { cx } from '../../utils/cx';
+import CountUp from '../CountUp';
 import { Card } from './Card';
 import { Skeleton } from './Skeleton';
 
@@ -15,13 +16,27 @@ const tones: Record<Tone, { tile: string; glow: string }> = {
 type Props = {
   label: string;
   value?: string;
+  countUp?: {
+    to: number;
+    prefix?: string;
+    suffix?: string;
+    decimals?: number;
+  };
   hint?: string;
   icon: LucideIcon;
   tone?: Tone;
   loading?: boolean;
 };
 
-export function StatCard({ label, value, hint, icon: Icon, tone = 'violet', loading }: Props) {
+export function StatCard({
+  label,
+  value,
+  countUp,
+  hint,
+  icon: Icon,
+  tone = 'violet',
+  loading,
+}: Props) {
   const t = tones[tone];
   return (
     <Card className="relative flex items-start justify-between gap-3 overflow-hidden transition hover:-translate-y-0.5 hover:shadow-pop">
@@ -39,7 +54,19 @@ export function StatCard({ label, value, hint, icon: Icon, tone = 'violet', load
         ) : (
           <>
             <p className="mt-2 truncate text-3xl font-semibold tracking-tight tabular-nums">
-              {value}
+              {countUp ? (
+                <CountUp
+                  to={countUp.to}
+                  prefix={countUp.prefix}
+                  suffix={countUp.suffix}
+                  decimals={countUp.decimals ?? 0}
+                  separator=","
+                  duration={1.1}
+                  easing="expo"
+                />
+              ) : (
+                value
+              )}
             </p>
             <p className="mt-1.5 text-xs text-ink-2">{hint}</p>
           </>

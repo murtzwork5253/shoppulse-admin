@@ -8,6 +8,7 @@ import { RevenueLineChart } from '../components/charts/RevenueLineChart';
 import { DataTable, type Column } from '../components/table/DataTable';
 import { Card } from '../components/ui/Card';
 import { ErrorState } from '../components/ui/ErrorState';
+import { FadeInSection, StaggerGrid, StaggerItem } from '../components/ui/MotionPrimitives';
 import { Skeleton } from '../components/ui/Skeleton';
 import { StatCard } from '../components/ui/StatCard';
 import { linkClass } from '../components/ui/styles';
@@ -106,42 +107,50 @@ export default function Dashboard() {
     <div className="space-y-6">
       <Hero />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          label="Total revenue"
-          icon={DollarSign}
-          tone="violet"
-          loading={loading}
-          value={data ? formatCurrency(data.revenue) : undefined}
-          hint={data ? `Across ${formatNumber(data.orders)} orders` : undefined}
-        />
-        <StatCard
-          label="Orders"
-          icon={ShoppingCart}
-          tone="emerald"
-          loading={loading}
-          value={data ? formatNumber(data.orders) : undefined}
-          hint="All time"
-        />
-        <StatCard
-          label="Customers"
-          icon={Users}
-          tone="sky"
-          loading={loading}
-          value={data ? formatNumber(data.customers) : undefined}
-          hint="Registered accounts"
-        />
-        <StatCard
-          label="Products"
-          icon={Package}
-          tone="amber"
-          loading={loading}
-          value={data ? formatNumber(data.products) : undefined}
-          hint="In the catalogue"
-        />
-      </div>
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StaggerItem>
+          <StatCard
+            label="Total revenue"
+            icon={DollarSign}
+            tone="violet"
+            loading={loading}
+            countUp={data ? { to: data.revenue, prefix: '$', decimals: 2 } : undefined}
+            hint={data ? `Across ${formatNumber(data.orders)} orders` : undefined}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <StatCard
+            label="Orders"
+            icon={ShoppingCart}
+            tone="emerald"
+            loading={loading}
+            countUp={data ? { to: data.orders } : undefined}
+            hint="All time"
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <StatCard
+            label="Customers"
+            icon={Users}
+            tone="sky"
+            loading={loading}
+            countUp={data ? { to: data.customers } : undefined}
+            hint="Registered accounts"
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <StatCard
+            label="Products"
+            icon={Package}
+            tone="amber"
+            loading={loading}
+            countUp={data ? { to: data.products } : undefined}
+            hint="In the catalogue"
+          />
+        </StaggerItem>
+      </StaggerGrid>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <FadeInSection delay={0.14} className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <h2 className="font-semibold">Revenue trend</h2>
           <p className="mb-5 text-xs text-ink-2">Last 12 months · Trend uses sample data</p>
@@ -156,27 +165,29 @@ export default function Dashboard() {
             <CategoryBarChart data={data.revenueByCategory} />
           )}
         </Card>
-      </div>
+      </FadeInSection>
 
-      <section aria-labelledby="recent-orders">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 id="recent-orders" className="font-semibold">
-            Recent orders
-          </h2>
-          <Link to="/orders" className={`${linkClass} inline-flex items-center gap-1 text-sm`}>
-            View all <ArrowRight size={14} aria-hidden />
-          </Link>
-        </div>
-        <DataTable
-          caption="Recent orders"
-          columns={orderColumns}
-          rows={data?.recentOrders ?? []}
-          getRowId={(o) => o.id}
-          loading={loading}
-          skeletonRows={5}
-          emptyMessage="No orders yet."
-        />
-      </section>
+      <FadeInSection delay={0.22}>
+        <section aria-labelledby="recent-orders">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 id="recent-orders" className="font-semibold">
+              Recent orders
+            </h2>
+            <Link to="/orders" className={`${linkClass} inline-flex items-center gap-1 text-sm`}>
+              View all <ArrowRight size={14} aria-hidden />
+            </Link>
+          </div>
+          <DataTable
+            caption="Recent orders"
+            columns={orderColumns}
+            rows={data?.recentOrders ?? []}
+            getRowId={(o) => o.id}
+            loading={loading}
+            skeletonRows={5}
+            emptyMessage="No orders yet."
+          />
+        </section>
+      </FadeInSection>
     </div>
   );
 }

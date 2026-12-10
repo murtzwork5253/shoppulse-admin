@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import { Activity, LayoutDashboard, Package, Settings, ShoppingCart, Users, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { cx } from '../../utils/cx';
 
 const links = [
@@ -78,24 +79,32 @@ export function Sidebar({ open, onClose }: Props) {
                   title={label}
                   className={({ isActive }) =>
                     cx(
-                      'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:outline-none md:justify-center lg:justify-start',
+                      'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:outline-none md:justify-center lg:justify-start',
                       isActive
-                        ? 'bg-gradient-to-r from-brand-500/45 to-brand-500/5 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]'
+                        ? 'text-white'
                         : 'text-indigo-200/75 hover:bg-white/5 hover:text-white',
                     )
                   }
                 >
                   {({ isActive }) => (
                     <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="sidebar-active-pill"
+                          aria-hidden
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-500/45 to-brand-500/5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]"
+                        />
+                      )}
                       <Icon
                         size={20}
                         aria-hidden
                         className={cx(
-                          'shrink-0 transition',
+                          'relative z-10 shrink-0 transition',
                           isActive ? 'text-brand-200' : 'group-hover:text-brand-200',
                         )}
                       />
-                      <span className="md:sr-only lg:not-sr-only">{label}</span>
+                      <span className="relative z-10 md:sr-only lg:not-sr-only">{label}</span>
                     </>
                   )}
                 </NavLink>

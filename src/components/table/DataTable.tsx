@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { motion } from 'motion/react';
 import { cx } from '../../utils/cx';
 import { Skeleton } from '../ui/Skeleton';
 import { focusRing } from '../ui/styles';
@@ -100,8 +101,18 @@ export function DataTable<T>({
                 </td>
               </tr>
             ) : (
-              rows.map((row) => (
-                <tr key={getRowId(row)} className="transition-colors hover:bg-brand-500/5">
+              rows.map((row, index) => (
+                <motion.tr
+                  key={getRowId(row)}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.22,
+                    delay: Math.min(index * 0.025, 0.25),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="transition-colors hover:bg-brand-500/5"
+                >
                   {columns.map((col) => (
                     <td
                       key={col.key}
@@ -114,7 +125,7 @@ export function DataTable<T>({
                       {col.render(row)}
                     </td>
                   ))}
-                </tr>
+                </motion.tr>
               ))
             )}
           </tbody>

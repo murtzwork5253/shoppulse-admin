@@ -1,11 +1,15 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { Loader2 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { cx } from '../../utils/cx';
 import { focusRing } from './styles';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'onAnimationStart' | 'onDragStart' | 'onDragEnd' | 'onDrag'
+> & {
   variant?: Variant;
   loading?: boolean;
 };
@@ -25,12 +29,16 @@ export function Button({
   children,
   ...rest
 }: Props) {
+  const isDisabled = Boolean(disabled || loading);
   return (
-    <button
-      disabled={disabled || loading}
+    <motion.button
+      disabled={isDisabled}
       aria-busy={loading || undefined}
+      whileHover={isDisabled ? undefined : { y: -1 }}
+      whileTap={isDisabled ? undefined : { scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100',
+        'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
         focusRing,
         variants[variant],
         className,
@@ -39,6 +47,6 @@ export function Button({
     >
       {loading && <Loader2 size={16} className="animate-spin" aria-hidden />}
       {children}
-    </button>
+    </motion.button>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router';
+import { motion } from 'motion/react';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
@@ -35,9 +36,14 @@ export function AppLayout() {
         />
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 md:p-8">
           {/* Keyed by path so each page fades in; query-string changes don't re-trigger it. */}
-          <div key={pathname} className="animate-fade-up">
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
             <Outlet />
-          </div>
+          </motion.div>
         </main>
       </div>
     </div>

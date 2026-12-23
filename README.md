@@ -6,7 +6,7 @@ A responsive admin dashboard for an online store, built with **React 19, TypeScr
 
 > **Demo login** — username: `emilys` · password: `emilyspass`
 
-![ShopPulse Admin dashboard](docs/screenshots/dashboard-light.png)
+![ShopPulse Admin dashboard](docs/screenshots/admin-dashboard-light.png)
 
 ---
 
@@ -49,11 +49,11 @@ A responsive admin dashboard for an online store, built with **React 19, TypeScr
 
 | Dashboard (light) | Dashboard (dark) |
 | --- | --- |
-| ![Dashboard light](docs/screenshots/dashboard-light.png) | ![Dashboard dark](docs/screenshots/dashboard-dark.png) |
+| ![Dashboard light](docs/screenshots/admin-dashboard-light.png) | ![Dashboard dark](docs/screenshots/admin-dashboard-dark.png) |
 
 | Products table | Mobile view |
 | --- | --- |
-| ![Products](docs/screenshots/products.png) | ![Mobile](docs/screenshots/mobile.png) |
+| ![Products](docs/screenshots/admin-products.png) | ![Mobile](docs/screenshots/admin-dashboard-mobile.png) |
 
 ---
 
